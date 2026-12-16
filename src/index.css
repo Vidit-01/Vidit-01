@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap');
+
+:root {
+  --background: #f7f3f2;
+  --paper: #f7f3f2;
+  --paper-muted: #f1edec;
+  --paper-dim: #ddd9d8;
+  --surface: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.7);
+  --ink: #1c1b1b;
+  --ink-strong: #000000;
+  --ink-soft: #444748;
+  --line: #c4c7c7;
+  --line-soft: #e5e2e1;
+  --red: #b02d21;
+  --red-tint: rgba(176, 45, 33, 0.12);
+  --hard: #000000;
+  --on-hard: #ffffff;
+  --hard-shadow: #000000;
+  --shadow-ink: var(--hard-shadow);
+  --soft-shadow: rgba(28, 27, 27, 0.08);
+  --tape: rgba(229, 226, 225, 0.6);
+  --rule-lines: rgba(28, 27, 27, 0.035);
+  --sidebar-bg: rgba(247, 243, 242, 0.94);
+  --accent-mix: #000000;
+  --accent-mix-amount: 28%;
+  --image-tone: contrast(1);
+  --texture: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  --sidebar-width: 270px;
+  --serif: 'EB Garamond', Georgia, serif;
+  --sans: Inter, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--background);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-synthesis: none;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode: the same archive, read by lamplight — warm charcoal paper, bone ink, ember red. */
+:root[data-theme='dark'] {
+  --background: #1e1e1e;
+  --paper: #262626;
+  --paper-muted: #242424;
+  --paper-dim: #262626;
+  --surface: #252525;
+  --surface-soft: rgba(37, 37, 37, 0.72);
+  --ink: #dadada;
+  --ink-strong: #e8e8e8;
+  --ink-soft: #a3a3a3;
+  --line: #3a3a3a;
+  --line-soft: #2e2e2e;
+  --red: #d97b6c;
+  --red-tint: rgba(217, 123, 108, 0.15);
+  --hard: #4a4a4a;
+  --on-hard: #e8e8e8;
+  --hard-shadow: #141414;
+  --soft-shadow: rgba(0, 0, 0, 0.25);
+  --tape: rgba(255, 255, 255, 0.07);
+  --rule-lines: rgba(255, 255, 255, 0.02);
+  --sidebar-bg: rgba(38, 38, 38, 0.97);
+  --accent-mix: #ffffff;
+  --accent-mix-amount: 40%;
+  --image-tone: brightness(0.85);
+  /* Paper texture reads as noise on dark greys; keep the page flat. */
+  --texture: none;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--background);
+  background-image: var(--texture);
+  background-repeat: repeat;
+  transition: background-color 220ms ease;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.brainrot-boot {
+  min-height: 100vh;
+  background: #000;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  font-family: 'Material Symbols Outlined';
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}

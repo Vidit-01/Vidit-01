@@ -1,0 +1,278 @@
+{
+  "publications": [
+    {
+      "id": "continuous-attention-geometry",
+      "citation": "Gupta, V. (2026)",
+      "title": "A Continuous Space of Attention Projection Geometries at Initialization",
+      "label": "Under Review",
+      "description": "Treats the missing relation between query and key initializations as a continuous family with shared, orthogonal, and independent residuals at fixed weight energy. Closed-form finite-width formulas for attention-score mean and variance, plus sweeps that produce uniform, peaked, self-focused, and mid-entropy initial patterns — showing joint query–key geometry is a real finite-width degree of freedom.",
+      "pdf": "/papers/querykey-geometry.pdf"
+    },
+    {
+      "id": "attention-PR-geometry",
+      "citation": "Gupta, V., Nadkarni, S., Chaudhari, M., Sawant, V., Satam, P. (2026)",
+      "title": "Query Expansion and Key Specialization in Transformer Attention Geometry",
+      "label": "Under Review",
+      "description": "This paper shows that query and key projections evolve asymmetrically during training — queries expand while keys specialize — causally controlling attention sharpness. Initialization acts as a persistent geometric prior shaping these dynamics even when validation losses converge.",
+      "pdf": "/papers/query-expansion-key-specialization.pdf"
+    },
+    {
+      "id": "residual-stream-geometry",
+      "citation": "Gupta, V., Khandagle, P., Katre, N., Machado, S. (2026)",
+      "title": "Residual-Stream Geometry in Transformer Language Models",
+      "label": "Under Review",
+      "description": "A controlled width study of residual-stream geometry in GPT-style language models on WikiText-2. The hypothesis that effective rank decreases with depth does not hold: rank rises with depth and training, mid-layer capacity utilisation converges to ~79% across widths, and the narrowest model (d=128) generalises better than wider, over-provisioned ones.",
+      "pdf": "/papers/residual-stream-geometry.pdf"
+    }
+  ],
+  "projects": [
+    {
+      "id": "attention-geometry",
+      "type": "Mechanistic Interp",
+      "title": "Attention Geometry & Training Dynamics",
+      "description": "A measurement study of a ~4M-parameter GPT-style language model across 87 epochs. Instruments 18 geometric metrics — attention entropy, Q/K participation ratios, W_q spectral norms, and pre/post-softmax rank — on a WikiText-103 character subset. Finds that queries and keys diverge despite sharing c_attn, and that softmax concentrates a rising-rank logit matrix into a low-rank attention pattern.",
+      "tags": [
+        "PyTorch",
+        "Attention"
+      ],
+      "image": "/plots/attention-geometry.png",
+      "caption": "Fig 4.1 / Q and K participation-ratio divergence by depth",
+      "url": "https://github.com/Vidit-01/attention-geometry-dynamics"
+    },
+    {
+      "id": "language-model-stack",
+      "type": "LLM Systems",
+      "title": "Language Model Stack: Training to Agents",
+      "description": "End-to-end language-model pipeline from scratch: a modern decoder (custom BPE, RoPE, GQA, SwiGLU MoE), a token-level inference runtime with KV cache and greedy / beam / nucleus / min-p / typical sampling, and a tool-using agent that interrupts decoding, executes tools, and resumes without rebuilding the prompt.",
+      "tags": [
+        "PyTorch",
+        "Agents"
+      ],
+      "url": "https://github.com/Vidit-01/language-model-stack",
+      "summary": "A decoder, inference engine and tool-using agent built from scratch."
+    },
+    {
+      "id": "representation-geometry",
+      "type": "Research Tooling",
+      "title": "Representation Geometry",
+      "description": "A published, model-agnostic PyTorch library for measuring transformer representation geometry. Hooks activations, streams covariance with a bounded-memory Welford backend, and computes spectral, SVD, and novelty metrics — participation ratio, stable rank, linear CKA — as versioned artifact bundles on native and Hugging Face models.",
+      "tags": [
+        "PyTorch",
+        "PyPI"
+      ],
+      "url": "https://github.com/Vidit-01/representation-geometry",
+      "summary": "Measure rank, covariance and similarity across model layers."
+    },
+    {
+      "id": "residual-geometry",
+      "type": "Mechanistic Interp",
+      "title": "Residual-Stream Geometry in Transformers",
+      "description": "Width study of residual-stream geometry in 6-layer GPT-style LMs (d=128/256/512) on WikiText-2. Effective rank increases with depth; capacity utilisation converges to ~79% across widths; d=128 generalises better than d=256, while d=512 overfits. Layer 1 drives the main representational change (CKA ~0.55); later layers refine.",
+      "tags": [
+        "PyTorch",
+        "Geometry"
+      ],
+      "image": "/plots/residual-geometry.png",
+      "url": "https://github.com/Vidit-01/transformer-residual-geometry"
+    },
+    {
+      "id": "api-drift-agent",
+      "type": "Developer Tool",
+      "title": "API Drift Agent",
+      "description": "A CLI that statically diffs OpenAPI 3.x contracts against FastAPI/Pydantic codebases. A deterministic analyzer classifies endpoint, schema, and parameter drift; an optional LangChain layer (Ollama or Groq) explains source-of-truth and proposes patches. Rich TUI, JSON/CI gates, published on PyPI.",
+      "tags": [
+        "FastAPI",
+        "LangChain"
+      ],
+      "image": "https://raw.githubusercontent.com/Vidit-01/api-drift-agent/refs/heads/main/assets/first.gif",
+      "caption": "Fig 4.2 / Deterministic drift scan with agent explain layer",
+      "url": "https://github.com/Vidit-01/api-drift-agent"
+    },
+    {
+      "id": "torch-isoflops",
+      "type": "Scaling Laws",
+      "title": "Torch IsoFLOP",
+      "description": "Harness-agnostic PyTorch library for IsoFLOP / Chinchilla-style scaling experiments. Plans (N, D) grids under a fixed compute budget, counts FLOPs via module hooks, and fits L(N,D) laws plus isoFLOP parabolas with resumable JSONL logs.",
+      "tags": [
+        "PyTorch",
+        "IsoFLOP"
+      ],
+      "url": "https://github.com/Vidit-01/torch-isoflops",
+      "summary": "Fit scaling laws under a fixed training budget."
+    },
+    {
+      "id": "origintrace",
+      "type": "Product",
+      "title": "OriginTrace: Recursive Supply-Chain Intelligence",
+      "description": "Supply-chain mapping platform that recursively traces supplier networks to raw materials using BOM/HSN logic, web data, and Gemini. Scores each node for SDN/OFAC sanctions, SEC financial risk, and climate disruption on a FastAPI + Next.js stack.",
+      "tags": [
+        "FastAPI",
+        "Next.js"
+      ],
+      "image": "https://raw.githubusercontent.com/Vidit-01/OriginTrace/refs/heads/main/Screenshot%202026-06-10%20205312.png",
+      "url": "https://github.com/Vidit-01/OriginTrace"
+    },
+    {
+      "id": "aria-voice-agent",
+      "type": "Product",
+      "title": "Aria: Overseas-Education Ecosystem",
+      "description": "Counseling stack combining a WhatsApp RAG bot, a LiveKit/Gemini voice agent, and student/admin web apps with resume analysis, lead triage, and session reporting. FastAPI, React, and Supabase.",
+      "tags": [
+        "LiveKit",
+        "Gemini"
+      ],
+      "url": "https://github.com/Vidit-01/aria-voice-agent",
+      "summary": "Voice and chat tools for university admissions counseling."
+    },
+    {
+      "id": "isl-translate",
+      "type": "Applied ML",
+      "title": "SignSense: Real-Time Sign Language Translation",
+      "description": "Indian Sign Language pipeline from MediaPipe Holistic landmarks through a sequence classifier and TFLite export, with Gemini turning recognized signs into fluent sentences for accessibility-focused communication.",
+      "tags": [
+        "MediaPipe",
+        "TensorFlow"
+      ],
+      "url": "https://github.com/Vidit-01/ISLTranslate",
+      "summary": "Turn sequences of Indian Sign Language gestures into sentences."
+    },
+    {
+      "id": "cognisense",
+      "type": "Applied ML",
+      "title": "CogniSense: Cognitive State Monitoring",
+      "description": "Productivity assistant that classifies Focused / Confused / Fatigued from MediaPipe face landmarks plus behaviour signals, then sends Groq nudges through a React dashboard over a FastAPI backend.",
+      "tags": [
+        "MediaPipe",
+        "FastAPI"
+      ],
+      "url": "https://github.com/Vidit-01/CogniSense",
+      "summary": "Track focus and fatigue from facial landmarks and behavior."
+    }
+  ],
+  "achievements": [
+    {
+      "id": "best-student-teacher",
+      "eyebrow": "JNV Palghar, 2023",
+      "title": "Best Student Teacher Award",
+      "description": "Recognized by faculty as the best student teacher in the annual Teachers’ Day program, where students take over classroom teaching for a day."
+    },
+    {
+      "id": "regional-science-congress",
+      "eyebrow": "IIT Gandhinagar, 2022",
+      "title": "Regional Student Science Congress",
+      "description": "Built and presented a hands-free mouse controller driven by facial landmarks from an ordinary webcam. Using OpenCV and MediaPipe, it tracked facial features in real time and turned head movements into cursor actions."
+    }
+  ],
+  "extracurriculars": [
+    {
+      "id": "init-ai",
+      "org": "DJ InIT.ai",
+      "role": "Vice Chairperson (Research)",
+      "dates": "Dec 2025 – Present",
+      "note": "Lead ML paper groups and mentor club research."
+    },
+    {
+      "id": "codestars",
+      "org": "DJS Codestars",
+      "role": "Technical Member",
+      "dates": "Sep 2024 – Jul 2026",
+      "note": "Authored contest problems; helped run CodeUncode."
+    },
+    {
+      "id": "gdg",
+      "org": "GDG DJSCE",
+      "role": "ML Research Member",
+      "dates": "Oct 2025 – Jul 2026",
+      "note": "First-author paper on transformer representation redundancy."
+    }
+  ],
+  "contactRows": [
+    {
+      "label": "Name",
+      "value": "Gupta, Vidit"
+    },
+    {
+      "label": "Institution",
+      "value": "DJSCE Mumbai"
+    },
+    {
+      "label": "Email",
+      "value": "viditanupgupta@gmail.com",
+      "href": "mailto:viditanupgupta@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "vidit-gupta3001",
+      "href": "https://www.linkedin.com/in/vidit-gupta3001/"
+    },
+    {
+      "label": "GitHub",
+      "value": "Vidit-01",
+      "href": "https://github.com/Vidit-01"
+    },
+    {
+      "label": "Codeforces",
+      "value": "noobgrammer256",
+      "href": "https://codeforces.com/profile/noobgrammer256"
+    }
+  ],
+  "profile": {
+    "resume": "/Vidit_Resume.pdf?v=20260917",
+    "abstract": "How does a transformer learn which tokens to attend to? I study how the geometry of queries and keys shapes attention at initialization and changes during training. I build small language models from scratch and track how they use the dimensions of the residual stream. My longer-term goal is to build efficient AI systems that help people reason about problems in mathematics and physics.",
+    "hobbies": "Outside of coding, I spend my free time watching anime and YouTube. My favourite shows include Steins;Gate, Love Is War, and Attack on Titan, and my favourite YouTuber is Vsauce. I enjoy debates and discussions about philosophy, and I'm fascinated by space travel. I grew up watching and playing Pokémon, and I still play Minecraft sometimes. My favourite computer scientist is Claude Shannon.",
+    "interests": [
+      "Mechanistic interpretability",
+      "Attention geometry",
+      "Representation learning",
+      "AI for science"
+    ]
+  },
+  "experience": [
+    {
+      "role": "Research Collaborator",
+      "company": "University of Gävle · Remote",
+      "start": "Aug 2026",
+      "end": "Present",
+      "id": "role-0",
+      "bullets": [
+        "Collaborating with Dr. R. P. Durga Prasad Bavirisetti on research in pedestrian intent prediction with occlusion-aware reasoning.",
+        "Reviewing recent literature on pedestrian behavior prediction, visual occlusion, and uncertainty-aware reasoning for autonomous driving."
+      ]
+    },
+    {
+      "role": "Collaborative Researcher",
+      "company": "Advanced Vision Labs · Remote",
+      "start": "Aug 2026",
+      "end": "Present",
+      "id": "role-1",
+      "bullets": [
+        "Collaborating on research in representation learning, investigating the geometry and structure of learned representations in modern deep neural networks.",
+        "Reproducing and experimentally analyzing recent representation-learning methods, studying the effects of normalization and feature alignment across pretrained models."
+      ]
+    },
+    {
+      "role": "Undergraduate Research Assistant",
+      "company": "IIT Roorkee · Remote",
+      "start": "May 2026",
+      "end": "Present",
+      "id": "role-2",
+      "bullets": [
+        "Conducting research on geospatial time-series forecasting for district-level drought prediction across India using a proprietary multi-year dataset.",
+        "Surveyed recent literature on spatiotemporal forecasting and drought prediction, analyzing Transformer-, graph-, and attention-based architectures to identify suitable modeling strategies.",
+        "Designed candidate deep learning architectures integrating spatial attention with temporal sequence modeling for nationwide drought forecasting."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "name": "Dwarkadas J. Sanghvi College of Engineering",
+      "url": "https://djsce.ac.in/",
+      "description": "Pursuing a **B.Tech in Information Technology** at Dwarkadas J. Sanghvi College of Engineering, Mumbai (Sep 2024 – 2028), with a GPA of 9.1."
+    },
+    {
+      "name": "Jawahar Navodaya Vidyalaya, Palghar",
+      "url": "https://navodaya.gov.in/",
+      "description": "Jawahar Navodaya Vidyalaya is a selective government residential school that admits students through a national entrance exam. I studied there from Grade 6 through Grade 12 (Jul 2016 – Apr 2024), living on campus away from home, and scored 95.4% in Class 10 and 92% in Class 12. It is also where I was first introduced to **coding**."
+    }
+  ]
+}

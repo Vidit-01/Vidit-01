@@ -1,0 +1,17 @@
+{
+  "name": "Vidit Gupta — ML Research Portfolio",
+  "short_name": "Vidit Gupta",
+  "description": "Portfolio of Vidit Gupta (Vidit ML / Vidit Research / Vidit IT) — transformer geometry and undergraduate ML research.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#f4efe6",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

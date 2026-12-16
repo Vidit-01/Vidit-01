@@ -1,0 +1,234 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\usepackage[a4paper,top=0.3in,bottom=0.3in,left=0.3in,right=0.3in]{geometry}
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.10in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------HEADING----------
+
+
+\begin{center}
+    \textbf{\Huge \scshape Anonymous Undergrad} \\ \vspace{1pt}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Top Engineering College in Mumbai}{GPA: 9.1}
+      {Bachelor of Technology in Information Technology}{Sep. 2024 -- 2028}
+    \resumeSubheading
+      {Residential Secondary School}{10th: 95.4\% \quad 12th: 92\%}
+      {Secondary and High School}{Jul. 2016 -- Apr. 2024}
+  \resumeSubHeadingListEnd
+
+%----------RESEARCH EXP---------------
+\section{Research Experience}
+  \resumeSubHeadingListStart
+
+\resumeSubheading
+  {Research Collaborator}{Aug 2026 $-$ Present}
+  {Top-Ranked Swedish University}{Remote}
+  \resumeItemListStart
+    \resumeItem{Collaborating with a faculty researcher on pedestrian intent prediction with occlusion-aware reasoning.}
+    \resumeItem{Reviewing recent literature on pedestrian behavior prediction, visual occlusion, and uncertainty-aware reasoning for autonomous driving.}
+  \resumeItemListEnd
+
+\resumeSubheading
+  {Collaborative Researcher}{Aug 2026 $-$ Present}
+  {Small Computer Vision Research Group}{Remote}
+  \resumeItemListStart
+    \resumeItem{Collaborating on research in representation learning, investigating the geometry and structure of learned representations in modern deep neural networks.}
+    \resumeItem{Reproducing and experimentally analyzing recent representation-learning methods, studying the effects of normalization and feature alignment across pretrained models.}
+  \resumeItemListEnd
+
+\resumeSubheading
+  {Research Assistant}{May 2026 $-$ Present}
+  {Top 6 IIT}{Remote}
+  \resumeItemListStart
+    \resumeItem{Conducting research on geospatial time-series forecasting for district-level drought prediction across India using a proprietary multi-year dataset.}
+    \resumeItem{Surveyed recent literature on spatiotemporal forecasting and drought prediction, analyzing Transformer-, graph-, and attention-based architectures to identify suitable modeling strategies.}
+    \resumeItem{Designed candidate deep learning architectures integrating spatial attention with temporal sequence modeling for nationwide drought forecasting.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------Publications-----------
+\section{Publications \& Preprints}
+
+\begin{tabular}{@{}p{\textwidth}@{}}
+\textbf{Query Expansion and Key Specialization in Transformer Attention Geometry}\\
+Anonymous Author et al. \textit{$|$ Under Review}\\[0.4em]
+
+\textbf{Residual-Stream Geometry in Transformer Language Models}\\
+Anonymous Author et al. \textit{$|$ Under Review}\\[0.4em]
+\end{tabular}
+
+%-----------Projects-----------
+\section{Selected Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{Attention Geometry \& Training Dynamics in Transformers} $|$ \emph{PyTorch, Mech Interp}}
+{Mar 2026 -- Jun 2026}
+\resumeItemListStart
+    \resumeItem{Instrumented a 4M-parameter GPT-style transformer with 18 geometric metrics tracking attention entropy, effective rank, covariance spectra, Q/K/V statistics, and gradient dynamics across 87 epochs.}
+    \resumeItem{Observed divergent query/key geometry despite shared projections, spectral redistribution in $W_q$, and increasing pre-softmax rank while post-softmax attention remained low-rank due to softmax concentration.}
+    \resumeItem{Developed a reproducible measurement stack generating per-epoch JSONL logs and automated visualization for transformer geometry analysis.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{Language Model Stack: From Training to Agents} $|$ \emph{PyTorch, LLM Systems}}
+{Jul 2026 -- Present}
+\resumeItemListStart
+    \resumeItem{Trained a 50M-parameter decoder-only transformer from scratch with custom BPE tokenization, RoPE, RMSNorm, grouped-query attention, SwiGLU Mixture-of-Experts, weight tying, and cosine learning-rate decay.}
+    \resumeItem{Built a token-level inference runtime for open-weight language models implementing KV cache, greedy, beam, top-$k$, nucleus, min-$p$, and locally typical sampling without relying on high-level generation APIs.}
+    \resumeItem{Extended the inference runtime into a tool-using agent capable of interrupting decoding, invoking external tools, preserving KV cache across tool calls, and resuming generation.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{Representation Geometry: Hidden State Analysis} $|$ \emph{PyTorch, Transformer Analysis}}
+{Jun 2026 -- Present}
+\resumeItemListStart
+    \resumeItem{Developed and published a model-agnostic PyTorch library for transformer representation analysis using activation hooks, streaming covariance estimation, and reproducible artifact generation.}
+    \resumeItem{Implemented spectral, statistical, and subspace metrics including participation ratio, stable rank, entropy rank, linear CKA, and activation-space SVD analysis.}
+    \resumeItem{Supported common transformer architectures through automatic transformer-block discovery with modular analysis and bounded-memory statistical backends.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{Torch-IsoFLOPs: Scaling Law Framework} $|$ \emph{PyTorch, Scaling Laws}}
+{Jun 2026}
+\resumeItemListStart
+    \resumeItem{Developed a reusable framework for IsoFLOP scaling-law experiments under fixed compute budgets using Chinchilla-style methodology.}
+    \resumeItem{Implemented automatic FLOP estimation, experiment scheduling, Huber regression, RANSAC-based curve fitting, and resumable experiment logging.}
+    \resumeItem{Enabled analytical estimation of optimal parameter--data tradeoffs across compute budgets with automated visualization.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------EXTRACURRICULAR-----------------
+\section{Extracurricular Activities}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {University Machine Learning Research Club}{Dec 2025 -- Present}
+  {Research Mentee $\rightarrow$ Vice Chairperson (Research)}{Mumbai, India}
+  \resumeItemListStart
+    \resumeItem{Lead a student research club focused on machine learning, organizing technical sessions, paper reading groups, and research discussions.}
+    \resumeItem{Coordinate research collaborations and mentor members in exploring and implementing machine learning research.}
+  \resumeItemListEnd
+
+\resumeSubheading
+{University Competitive Programming Club}{Sep 2024 -- Jul 2026}
+{Technical Member}{Mumbai, India}
+\resumeItemListStart
+    \resumeItem{Authored competitive programming problems for weekly contests engaging 150+ participants.}
+    \resumeItem{Contributed to organizing a programming competition, collaborating with teams on contest preparation and website development.}
+\resumeItemListEnd
+
+\resumeSubheading
+{University Developer Community}{Oct 2025 -- Jul 2026}
+{ML Research Member}{Mumbai, India}
+\resumeItemListStart
+    \resumeItem{First author of a research paper under review on redundancy reduction in transformer hidden-state representations.}
+    \resumeItem{Participated in research paper reading sessions and technical discussions on modern machine learning.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%=====================END=====================================
+\end{document}

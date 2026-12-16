@@ -1,0 +1,24 @@
+.editor { max-width: 1100px; margin: auto; padding: 32px 5vw 0; }
+.editor.unlock { max-width: 560px; margin-top: 10vh; }
+.editor h1 { font: 500 clamp(36px,5vw,60px)/1 var(--serif); margin: 28px 0; }
+.editor fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+.editor header, .editor nav, .editor footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.editor header, .editor footer { justify-content: space-between; }
+.editor button { font: 500 13px/1.5 var(--sans); background: var(--surface); color: inherit; padding: 9px 12px; border: 1px solid var(--line); cursor: pointer; }
+.editor button:disabled { opacity: .5; cursor: default; }
+.editor button:hover, .editor button[aria-pressed=true] { color: var(--red); border-color: currentColor; background: var(--red-tint); }
+.editor .primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.editor .workspace { display: grid; grid-template-columns: 30% 1fr; gap: 28px; margin: 28px 0; }
+.editor aside { display: flex; flex-direction: column; gap: 6px; }
+.editor aside button { text-align: left; overflow-wrap: anywhere; }
+.editor form, .editor section { background: var(--surface-soft); padding: 22px; border: 1px solid var(--line); }
+.editor label { display: block; font-weight: 600; margin: 16px 0; }
+.editor input, .editor textarea { display: block; margin-top: 5px; padding: 10px; width: 100%; font: 400 16px/1.5 var(--sans); background: var(--surface); color: inherit; border: 1px solid var(--line); resize: vertical; }
+.editor :focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.editor footer { position: sticky; bottom: 0; border-top: 1px solid var(--ink); padding: 14px 0; background: var(--paper); }
+.editor [role=status] { color: var(--red); font: 13px/1.5 var(--mono); }
+@media (max-width: 720px) {
+  .editor .workspace { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .editor aside { max-height: 220px; overflow: auto; }
+  .editor section { padding: 12px; }
+}

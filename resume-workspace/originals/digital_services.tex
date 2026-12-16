@@ -1,0 +1,178 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\usepackage[a4paper,top=0.3in,bottom=0.3in,left=0.3in,right=0.3in]{geometry}
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.10in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+
+\begin{center}
+    \textbf{\Huge \scshape Vidit Gupta} \\ \vspace{1pt}
+    \small \href{mailto:viditanupgupta@gmail.com}{\underline{viditanupgupta@gmail.com}} $|$ 
+    \underline{\href{https://www.linkedin.com/in/vidit-gupta3001/}{LinkedIn/vidit-gupta3001} } $|$
+    \href{https://github.com/Vidit-01}{\underline{GitHub/Vidit}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Dwarkadas J. Sanghvi College of Engineering}{}
+      {Bachelor's of Engineering in Information Technology}{Sep. 2024 -- 2028}
+    \resumeSubheading
+      {Jawahar Navodaya Vidyalaya}{}
+      {Secondary and High School}{Jul. 2016 -- Apr 2024}
+  \resumeSubHeadingListEnd
+
+
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: Python, C, C++, JavaScript} \\
+     \textbf{Deep Learning Frameworks}{: PyTorch, TensorFlow} \\
+     \textbf{Libraries}{: NumPy, Pandas, Matplotlib, scikit-learn, Weights \& Biases} \\
+     \textbf{Tools \& Platforms}{: Git, Linux, Jupyter, Google Colab} \\
+     \textbf{Research Methods}{: Mechanistic Interpretability, Geometric Probing, Attention Analysis, Effective Rank, Intrinsic Dimensionality, CKA}
+    }}
+ \end{itemize}
+
+
+
+%-------------------------------------------
+
+%-----------EXPERIENCE-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+ \resumeProjectHeading
+    {\textbf{API-drift-agent} $|$ \emph{FastAPI, OpenAPI, Static Analysis, LangChain, Rich CLI}}
+    {\href{https://github.com/Vidit-01/api-drift-agent}{Apr 2026 - Present}}
+\resumeItemListStart
+    \resumeItem{Built a deterministic contract-drift checker that compares OpenAPI 3.x specifications against FastAPI codebases, detecting missing endpoints, ghost endpoints, schema mismatches, status-code drift, required/nullability drift, and parameter drift.}
+    \resumeItem{Implemented static FastAPI route analysis across single-file and router-based applications, extracting Pydantic request/response models and normalizing endpoint contracts for exact spec-code comparison.}
+    \resumeItem{Designed a stable drift classification engine with reproducible drift IDs, severity levels, JSON output, config-file defaults, ignore rules, and CI-compatible exit codes for automated contract enforcement.}
+    \resumeItem{Developed an interactive Rich TUI for local drift inspection, showing deterministic findings, severity summaries, scrollable panels, and optional explanation results in a terminal-native review workflow.}
+    \resumeItem{Added a LangChain-based explanation layer using Ollama/Groq to infer whether code or spec should be treated as source of truth and generate conservative patch-preview artifacts for spec/code review.}
+\resumeItemListEnd
+\resumeProjectHeading{\textbf{Attention Geometry \& Training Dynamics in Transformers} $|$ \emph{Initialization, PyTorch}}{\href{https://github.com/Vidit-01/transformer-residual-geometry}{Mar 2026 - Present}}
+\resumeItemListStart
+\resumeItem{Instrumented a 4M-parameter GPT-2 transformer with 18 metrics (participation ratio, effective rank, spectral norm, attention entropy), tracking Q/K/V representation dynamics across 87 training epochs on a 40M-character WikiText-103 subset.}
+\resumeItem{Discovered opposing pre/post-softmax rank trajectories: $QK^T$ matrix rank increases through training while attention weight rank collapses, quantifying softmax as active spectral compression rather than passive normalization.}
+\resumeItem{Characterized a phase transition in $W_q$ singular spectrum across layers 1--3: dominant direction energy peaks then redistributes as Frobenius norm grows, with Layer 0 exhibiting anomalous monotonic behavior.}
+\resumeItem{Revealed asymmetric gradient pressure on Q, K, V projections despite shared parameterization: V norm collapses $\sim$epoch 1, Q norm decreases steadily, K norm rises in deeper layers — documenting role-specific representational divergence.}
+\resumeItemListEnd
+    \resumeSubHeadingListEnd
+    
+
+
+
+%-----------PROJECTS-----------
+\section{Achievements}
+          \resumeItemListStart
+            \resumeItem{\textbf{Competitive Programming}: CodeChef -- 1690 rated $|$ Codeforces -- 1360 rated}
+            \resumeItem{\textbf{Regional Student Science Congress (IIT-Gandhinagar)}: Presented a facial landmark-based mouse controller (OpenCV, MediaPipe) at 16}
+          \resumeItemListEnd
+%
+\section{Extracurricular Activities}
+    \resumeItemListStart
+        \resumeItem{\textbf{DJS Codestars} -- Competitive Programming Technical Member: authored problem sets; maintained club website}
+        \resumeItem{\textbf{GDG DJSCE} -- ML Research Member: authoring research paper on redundancy reduction in transformer hidden states}
+        \resumeItem{\textbf{DJ Init.AI} -- ML Research Member: authoring research paper on mechanistic interpretability of initialization geometry}
+    \resumeItemListEnd
+\end{document}

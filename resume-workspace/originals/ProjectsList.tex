@@ -1,0 +1,474 @@
+%-------------------------
+% Comprehensive Project Bullets Bank
+% Use CV.tex from this archive as the base for future applications.
+% Keep its original LaTeX preamble, macros, and layout.
+% Section order: Education, Research Experience, Projects or Research Work,
+% Research or Projects (the other section), Technical Skills and Leadership.
+% Put Projects first for engineering roles and Research Work first for research roles.
+% Pick role-relevant entries here and retain the existing resume macros.
+%-------------------------
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\usepackage[a4paper,top=0.4in,bottom=0.4in,left=0.4in,right=0.4in]{geometry}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.10in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape Project Bullets Bank} \\ \vspace{2pt}
+    \small Vidit Gupta $|$ Copy projects into \texttt{resume.tex} as needed \\
+    \small Big = 4--5 bullets $|$ Medium = 3 bullets $|$ Light = 1 bullet
+\end{center}
+
+\section{Big Projects (4--5 bullets)}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/attention-geometry-dynamics}{\textbf{Attention Geometry \& Training Dynamics in Transformers}} $|$ \emph{PyTorch, Mech Interp}}
+{Mar 2026 -- Jun 2026}
+\resumeItemListStart
+    \resumeItem{Built an empirical study of attention geometry during training to understand how query/key structure, attention rank, and weight spectra evolve inside a transformer---not to propose a new architecture.}
+    \resumeItem{Instrumented a $\sim$4M-parameter GPT-2-style model with 18 geometric metrics (attention entropy, pre-/post-softmax effective rank, Q/K/V norms, participation ratios, $W_q$/$W_k$ spectral norms, gradient norms) logged every epoch across an 87-epoch run on a WikiText-103 character subset.}
+    \resumeItem{Observed divergent query/key geometry despite shared \texttt{c\_attn} projections: query participation ratio rose monotonically while key participation ratio peaked then declined in deeper layers (1--3).}
+    \resumeItem{Identified a spectral redistribution in $W_q$ (layers 1--3) where spectral norm peaked then fell while Frobenius energy kept growing, and showed pre-softmax $QK^\top$ rank increasing while post-softmax attention rank stayed low due to softmax concentration.}
+    \resumeItem{Developed a reproducible measurement stack producing per-epoch JSONL logs and automated visualizations for transformer geometry analysis.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/transformer-residual-geometry}{\textbf{Residual-Stream Geometry in Transformer LMs}} $|$ \emph{PyTorch, Mech Interp}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Conducted a mechanistic width study to test whether residual-stream representations become lower-rank with depth---motivating possible layer-wise dimensionality reduction---and to measure how geometry changes across model scale.}
+    \resumeItem{Trained 6-layer GPT-style LMs at $d{=}128/256/512$ ($\sim$4M--57M parameters) on WikiText-2, logging effective rank, participation ratio, TWO-NN intrinsic dimensionality, CKA, residual contribution ratio, and related metrics every 100 steps.}
+    \resumeItem{Falsified the rank-collapse hypothesis: effective rank increased with depth and over most of training; mid-layer capacity utilization (\texttt{eff\_rank / d\_model}) converged to $\sim$79\% across all three widths.}
+    \resumeItem{Achieved better generalization at the narrowest model---validation loss $\sim$5.40 at $d{=}128$ vs $\sim$5.80 at $d{=}256$, while $d{=}512$ overfit after $\sim$2{,}000 steps---showing over-wide residual streams wasted capacity on this task/scale.}
+    \resumeItem{Identified Layer 1 as the dominant representational transformation (CKA L0$\to$L1 $\sim$0.55) with later layers as refinements (CKA 0.91--0.97), and TWO-NN intrinsic dimensionality saturating near $\sim$8--14 regardless of ambient width.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://pypi.org/project/representation-geometry/}{\textbf{Representation Geometry: Hidden State Analysis}} $|$ \emph{PyTorch, Hugging Face, PyPI}}
+{Jun 2026 -- Present}
+\resumeItemListStart
+    \resumeItem{Built a published Python library to make transformer representation geometry measurable and reproducible across models, separating measurement infrastructure from paper-specific interpretation.}
+    \resumeItem{Designed a bounded-memory Welford-style streaming covariance backend so geometry analysis can run over large token budgets without materializing full activation tensors.}
+    \resumeItem{Implemented spectral and subspace metrics---including participation ratio, stable rank, entropy rank, feature-subspace novelty, linear CKA, and activation-space SVD---exported as versioned JSON/CSV/artifact bundles.}
+    \resumeItem{Supported Hugging Face and native PyTorch models via automatic transformer-block discovery and configurable hook points for residual streams or arbitrary submodules.}
+    \resumeItem{Shipped an installable PyPI package with modular analysis pipeline, diagnostics, CLI examples, and automated tests covering covariance estimation, serialization, and metric correctness.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/language-model-stack}{\textbf{Language Model Stack: From Training to Agents}} $|$ \emph{PyTorch, LLM Systems}}
+{Jul 2026 -- Present}
+\resumeItemListStart
+    \resumeItem{Built an end-to-end language-model systems reference covering training, token-level inference, and tool-using agents---because most repos stop at training or wrap \texttt{model.generate()}.}
+    \resumeItem{Implemented a modern decoder-only training stack with custom BPE, RMSNorm, RoPE, grouped-query attention, SwiGLU Mixture-of-Experts, weight tying, and cosine-decay optimization on OpenWebText-style data.}
+    \resumeItem{Built a token-level inference runtime with KV-cache management and a unified sampler API supporting greedy, temperature, top-$k$, nucleus, min-$p$, locally typical, and beam decoding without relying on \texttt{model.generate()}.}
+    \resumeItem{Extended the same decode primitives into a tool-using agent that interrupts on \texttt{<toolcall>}, executes tools, injects \texttt{<toolresult>} while preserving KV cache, and resumes generation.}
+    \resumeItem{Separated training, inference, and agent abstractions so architecture, sampling, and tooling can evolve independently without cross-component rewrites.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://pypi.org/project/api-drift-agent/}{\textbf{API Drift Agent}} $|$ \emph{Python, FastAPI, LangChain, PyPI}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Built a published Python library/CLI to detect when OpenAPI contracts and FastAPI implementations diverge---a common source of silent API breakage in evolving backends.}
+    \resumeItem{Designed a deterministic analysis pipeline combining OpenAPI 3.x parsing, FastAPI route discovery, Pydantic schema extraction, and structured comparison with stable drift IDs and severity levels.}
+    \resumeItem{Detected endpoint, schema, parameter, status-code, nullability, and type mismatches with JSON reporting and \texttt{--exit-code} suitable for CI contract gates.}
+    \resumeItem{Architected an optional LangChain explanation layer (Ollama/Groq) that proposes source-of-truth decisions and patch previews without changing deterministic detection correctness.}
+    \resumeItem{Delivered an installable PyPI package with Rich TUI, config/ignore rules, defensive patch preview/apply, fixtures, tests, and GitHub Actions integration.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/OriginTrace}{\textbf{OriginTrace: Recursive Supply-Chain Intelligence}} $|$ \emph{FastAPI, Next.js, Gemini}}
+{2025--2026}
+\resumeItemListStart
+    \resumeItem{Built a supply-chain risk platform to recursively map multi-tier supplier networks and surface sanctions, financial, and climate exposure beyond opaque Tier-1 relationships.}
+    \resumeItem{Implemented recursive multi-tier discovery using BOM/HSN-driven mapping and hybrid scraping + Gemini extraction to expand supplier graphs down to deep tiers with incremental exploration.}
+    \resumeItem{Computed multi-factor risk scores per graph node by cross-referencing SDN/OFAC sanctions lists, SEC Edgar filings via LLM extraction, and real-time weather disruption signals.}
+    \resumeItem{Delivered a full-stack system (FastAPI + Next.js) with geocoded graph visualization, persistent caching for LLM/API responses, and interactive dashboard overlays for risk inspection.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/aria-voice-agent}{\textbf{Aria: AI Overseas-Education Ecosystem}} $|$ \emph{FastAPI, LiveKit, React, Supabase}}
+{2025--2026}
+\resumeItemListStart
+    \resumeItem{Built an end-to-end overseas-education counseling ecosystem combining WhatsApp assistance, live voice agents, and admin/student dashboards to scale counseling beyond one-to-one human sessions.}
+    \resumeItem{Implemented a WhatsApp bot with RAG over a custom knowledge base, fuzzy intent detection, Notion note/reminder sync, and automated session summaries.}
+    \resumeItem{Delivered a LiveKit-powered voice agent using Gemini realtime models for low-latency oral counseling integrated with the student web portal.}
+    \resumeItem{Built student/admin web apps (React + FastAPI + Supabase) supporting profile management, resume/document AI analysis, lead triage, session reporting, and notifications.}
+\resumeItemListEnd
+
+% Local evidence: Vidit31/Code/csi-attendance/FEATURES.md and Git history.
+\resumeProjectHeading
+{\href{https://attendance.djit.co.in}{\textbf{DJSCE Committee Attendance and Placement Portal}} $|$ \emph{Next.js, FastAPI, Neon Postgres}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Contributed to a deployed department portal that handles attendance and staff workflows across DJSCSI and InIT.AI.}
+    \resumeItem{Implemented a final-year placement application flow that routes requests through class representatives, placement faculty, and the department head.}
+    \resumeItem{Updated attendance workbook generation to use a common register layout across academic years.}
+    \resumeItem{Added recurring weekly form windows and improved staff dashboard navigation and loading-error feedback.}
+\resumeItemListEnd
+
+% Local evidence: Vidit31/Code/drought-website/README.md and frontend Git history.
+\resumeProjectHeading
+{\textbf{India Drought Monitor and Event Comparison} $|$ \emph{TypeScript, Next.js, Leaflet, PostGIS}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Contributed to a district-level drought research dashboard with a Next.js/Leaflet frontend and a FastAPI/PostGIS backend.}
+    \resumeItem{Built side-by-side drought event maps with event selectors and comparison filters for inspecting differences across periods.}
+    \resumeItem{Implemented drought-atlas features and reworked the homepage map layout for navigating district-level data.}
+    \resumeItem{Worked with static district geometry and separately fetched period-specific values so changing the time filter does not require reloading map boundaries.}
+\resumeItemListEnd
+
+% Local evidence: Vidit31/Code/minutes_of_meeting/README.md, docs/streaming-pipeline.md, and Git history.
+\resumeProjectHeading
+{\textbf{AI Meeting Minutes Generator} $|$ \emph{FastAPI, Whisper, pyannote, Expo}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Co-developed a pipeline that transcribes recorded meetings, assigns speaker turns, and generates structured minutes from the aligned transcript.}
+    \resumeItem{Contributed to streaming transcription and diarization, including live session routes, audio processing, and speaker-profile matching.}
+    \resumeItem{Added mobile flows for recording and uploading meetings, enrolling speakers, and reviewing live and completed sessions.}
+    \resumeItem{Worked on evaluation and regression coverage for alignment, summaries, and end-to-end processing. The streaming benchmark reports word error rate, speaker-attributed word error rate, and diarization error rate.}
+\resumeItemListEnd
+
+% Local evidence: Papers/querykey2/README.md and paper_iclr/iclr2027/querykey_geometry.tex.
+\resumeProjectHeading
+{\textbf{Query--Key Initialization Geometry} $|$ \emph{Transformer Theory, PyTorch}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Designed a continuous initialization family that varies shared, orthogonal, and independent query--key components while holding expected weight energy fixed.}
+    \resumeItem{Derived finite-width conditional attention-score means and variances and checked the formulas against Monte Carlo simulations.}
+    \resumeItem{Mapped diffuse, peaked, self-focused, and intermediate-entropy starting attention patterns at fixed width and context length.}
+    \resumeItem{Tested how the same coefficients behave across widths and context lengths and identified scale as a confound in the initial training comparison.}
+\resumeItemListEnd
+
+% Local evidence: Papers/IIPD/README.md and docs/study_design.md.
+\resumeProjectHeading
+{\textbf{Low-Data Isolated Indian Sign Language Recognition} $|$ \emph{PyTorch, Few-Shot Evaluation}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Co-developed a research pipeline to measure recognition performance as the number of labeled training clips per sign decreases.}
+    \resumeItem{Used signer-independent splits and fixed test sets per seed to separate few-shot generalization from signer overlap.}
+    \resumeItem{Compared temporal and graph baselines with structured alternatives, including part-factorized encoders and Koopman-inspired dynamics.}
+    \resumeItem{Built reusable landmark stores and experiment sweeps for studying rare signs within a larger vocabulary under fixed training budgets.}
+\resumeItemListEnd
+
+% Local evidence: Papers/gdg/draft.pdf and tmlr_submission.tex. Distinct from the trained-from-scratch width study above.
+\resumeProjectHeading
+{\textbf{Pretrained Transformer Residual Covariance} $|$ \emph{PyTorch, Hugging Face, Spectral Analysis}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Analyzed layerwise covariance in raw residual streams and normalized sublayer inputs across GPT-2, Pythia, Qwen2.5, and Mixtral.}
+    \resumeItem{Found sustained near-rank-one raw residual covariance in Qwen2.5 and Mixtral under the study protocol. The corresponding normalized inputs retained richer spectra.}
+    \resumeItem{Compared top-eigenvalue share, effective dimensionality, and dominant-direction alignment to distinguish concentration from depthwise persistence.}
+    \resumeItem{Checked the Qwen2.5-7B interval across 75k, 150k, and 300k requested-token budgets.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\section{Medium Projects (3 bullets)}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/torch-isoflops}{\textbf{Torch IsoFLOP}} $|$ \emph{PyTorch, Scaling Laws}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Built a harness-agnostic PyTorch framework for IsoFLOP / Chinchilla-style scaling experiments so model-size vs data-budget tradeoffs can be measured under fixed compute.}
+    \resumeItem{Planned $(N,D)$ grids from FLOP budgets using hook-based FLOP counting on Linear/Embedding/LayerNorm/MHA and a pluggable \texttt{train\_fn(model, num\_tokens)} training contract.}
+    \resumeItem{Fitted $L(N,D)=E+A N^{-\alpha}+B D^{-\beta}$ with Huber loss and isoFLOP parabolas via RANSAC, extracting $N^{*}/D^{*}$ and producing resumable JSONL logs plus scaling plots.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/ISLTranslate}{\textbf{SignSense: Real-Time Sign Language Translation}} $|$ \emph{MediaPipe, TensorFlow, Gemini}}
+{2025--2026}
+\resumeItemListStart
+    \resumeItem{Built a real-time sign-language recognition pipeline to translate live gestures into words and fluent sentences for accessibility-focused communication.}
+    \resumeItem{Trained a landmark-sequence classifier on MediaPipe Holistic features with a manifest-driven Indian Sign Language workflow, exporting TFLite models and label maps for on-device inference.}
+    \resumeItem{Generated natural-language sentences from recognized sign sequences using the Gemini API, and packaged a local runtime app with automated MediaPipe model download and artifact loading.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/CogniSense}{\textbf{CogniSense: Cognitive State Monitoring}} $|$ \emph{FastAPI, MediaPipe, React}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Built a productivity assistant that monitors cognitive state in real time to help users detect focus loss and fatigue before burnout.}
+    \resumeItem{Classified mental states (Focused / Confused / Fatigued) using MediaPipe face landmarks plus behavioural signals (WPM, scroll rate, idle time, tab switches) through an sklearn pipeline.}
+    \resumeItem{Delivered reactive LLM nudges via Groq and a React dashboard with state-driven UI feedback over a FastAPI analysis backend.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/AiOutreach}{\textbf{AiOutreach: LinkedIn Lead Scoring \& Messaging}} $|$ \emph{Flask, React, Groq}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Built a LinkedIn outreach assistant (hackathon) to score lead readiness and draft personalized messages from profile signals instead of generic templates.}
+    \resumeItem{Implemented a deterministic 0--100 lead-scoring engine with strategy buckets and explainable positive/negative signal breakdowns.}
+    \resumeItem{Generated strategy-aligned outreach drafts with Groq (Llama-3), including Playwright-based enrichment and a React/Flask full-stack UI.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/Anime_Recommendation}{\textbf{Anime Recommendation System}} $|$ \emph{TensorFlow, React}}
+{2024--2025}
+\resumeItemListStart
+    \resumeItem{Built a full-stack anime recommender to personalize title suggestions from user--item interaction patterns rather than hand-tuned rules.}
+    \resumeItem{Trained a TensorFlow collaborative-filtering embedding model and served predictions through a REST backend loaded with saved weights and anime metadata.}
+    \resumeItem{Delivered an interactive React (Vite) frontend for search and recommendation browsing against the trained model API.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/alexnet-2012-implementation}{\textbf{AlexNet (2012) From Scratch}} $|$ \emph{PyTorch, TinyImageNet}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Reimplemented AlexNet to study how classic CNN design and regularization choices transfer under constrained compute on TinyImageNet.}
+    \resumeItem{Trained baseline and ablated variants (RandomCrop, pixel augmentation, Dropout, BatchNorm, GAP, combined) on TinyImageNet (200 classes, $64\times64$).}
+    \resumeItem{Achieved $\sim$50.1\% top-1 and $\sim$74.3\% top-5 accuracy with the baseline setup, using consistent cross-validation splits for fair variant comparison.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/VGG-2015-implementation}{\textbf{VGG (2015) From Scratch}} $|$ \emph{PyTorch, CIFAR-10}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Reimplemented the VGG family to learn deep stacked $3\times3$ convolutions and train a practical small variant under limited GPU resources.}
+    \resumeItem{Implemented VGG-11/13/16/19 architectures and trained a reduced VGG-Small (fewer channels, simpler classifier) on CIFAR-10.}
+    \resumeItem{Reached $\sim$86.2\% test accuracy ($\sim$94.6\% train) after 30 epochs on a T4 GPU with scheduled learning-rate reductions.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/resnet-2015-implementation}{\textbf{ResNet (2015) From Scratch}} $|$ \emph{PyTorch, CIFAR-10}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Reproduced CIFAR ResNet to understand how residual/skip connections mitigate degradation in deep networks.}
+    \resumeItem{Trained ResNet-32 ($n{=}5$) on CIFAR-10 with Adam and reduce-on-plateau scheduling for 30 epochs on Colab T4.}
+    \resumeItem{Achieved $\sim$84.4\% test accuracy and observed markedly more stable training versus prior AlexNet/VGG reproductions under similar compute.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/yolov1-implementation}{\textbf{YOLOv1 From Scratch}} $|$ \emph{PyTorch, COCO}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Implemented full YOLOv1 from scratch to learn one-stage detection: grid assignment, bbox encoding/decoding, and NMS without framework detectors.}
+    \resumeItem{Trained an $S{=}7$, $B{=}2$, $C{=}80$ detector on COCO 2017 val with automatic download/preprocessing and loss-curve logging.}
+    \resumeItem{Built an inference demo that decodes predictions, filters low-confidence boxes, applies NMS (IoU 0.5), and visualizes GT vs predictions.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/yolo-nano-object-detection}{\textbf{YOLO-Nano Object Detection}} $|$ \emph{PyTorch, Pascal VOC}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Designed a lightweight YOLO-style detector for fast Colab experimentation on a reduced 5-class Pascal VOC subset.}
+    \resumeItem{Implemented a nano CNN backbone with dual detection heads ($14\times14$ / $7\times7$), 3 anchors per scale, and CIoU box regression plus BCE objectness/classification losses.}
+    \resumeItem{Built mAP evaluation and training utilities from scratch for conceptual mastery of multi-scale one-stage detection.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/multibox-ssd-implementation}{\textbf{SSD MultiBox Detector}} $|$ \emph{PyTorch, COCO}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Reimplemented SSD to learn single-shot multi-box detection with anchor matching and hard-negative mining on COCO.}
+    \resumeItem{Built cls/bbox heads over a frozen ResNet-50 backbone with 6 anchors per cell, IoU matching, Smooth L1 box loss, and $3\times$ hard-negative mining.}
+    \resumeItem{Delivered confidence filtering + NMS inference with GT vs prediction visualization for rapid experimentation on COCO val2017.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/faster-cnn-implementation}{\textbf{Custom RPN (Faster R-CNN Stage)}} $|$ \emph{PyTorch, COCO}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Implemented a from-scratch Region Proposal Network to learn proposal generation independently of full Faster R-CNN detection heads.}
+    \resumeItem{Trained an RPN on frozen ResNet-18+FPN with 9 anchors/cell, Smooth L1 box regression, top-300 proposals, and NMS on COCO val2017.}
+    \resumeItem{Evaluated proposal quality via recall@IoU 0.5 and visualization tools focused on interpretability rather than end-to-end mAP.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/lstm-language-model}{\textbf{LSTM + Causal Attention LM}} $|$ \emph{PyTorch, Tiny Shakespeare}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Built a word-level language model combining LSTM sequence modeling with causal self-attention to study next-word prediction and attention interpretability on Tiny Shakespeare.}
+    \resumeItem{Implemented tokenization with special tokens, a top-10k vocabulary, custom Dataset/DataLoader, and a scaled dot-product causal attention layer atop an LSTM encoder.}
+    \resumeItem{Enabled prefix-conditioned text generation and attention-heatmap visualization while tracking training loss and saving best checkpoints.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/singlehead-transformer-model}{\textbf{Single-Head Transformer LM}} $|$ \emph{PyTorch, Shakespeare}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Implemented single-head Transformer LMs (1-block vs 6-block) from scratch to understand attention matrices and depth effects without multi-head complexity.}
+    \resumeItem{Trained on Shakespeare with a 10k-word vocabulary and AdamW ($3{\times}10^{-4}$), comparing loss curves and attention patterns across depths.}
+    \resumeItem{Observed substantially lower perplexity for the 6-block model ($\sim$1.70 vs $\sim$12.68 at epoch 100) and more structured attention than the single-block baseline.}
+\resumeItemListEnd
+
+% Local evidence: Papers/IITR/iitr-agricultural-ssmi/code/drought_pipeline/README.md and Git history.
+\resumeProjectHeading
+{\textbf{Soil Moisture and Drought Forecasting Pipeline} $|$ \emph{Python, PyTorch, Time Series}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Contributed a forecasting pipeline for monthly Indian soil-moisture index fields, with data loading, model training, and reproducible evaluation.}
+    \resumeItem{Compared baselines such as persistence, climatology, and autoregression before testing candidate spatiotemporal models.}
+    \resumeItem{Used train-only preprocessing and walk-forward evaluation to prevent future observations from leaking into model selection.}
+\resumeItemListEnd
+
+% Local evidence: Papers/sweden/RESULTS.md, models/, and Kaggle notebooks.
+\resumeProjectHeading
+{\textbf{Pedestrian Crossing-Intent Benchmarks} $|$ \emph{PyTorch, JAAD, Video Evaluation}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Contributed GRU and ACIT baseline notebooks for predicting pedestrian crossing intent from JAAD sequences.}
+    \resumeItem{Compared bounding-box and motion features against majority-class and last-frame logistic-regression baselines.}
+    \resumeItem{Reported ROC AUC and balanced accuracy alongside F1 and documented dataset split and feature differences that affect comparisons with published results.}
+\resumeItemListEnd
+
+% Local evidence: /home/vidit/agent-panel/README.md and package/contents/.
+\resumeProjectHeading
+{\textbf{Agent Panel for KDE Plasma} $|$ \emph{QML, Python, Linux}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Built a Plasma 6 widget for following local coding-agent sessions from Codex, Claude Code, Cursor, and Antigravity.}
+    \resumeItem{Grouped sessions by running, needs input, or finished and added views by agent and project.}
+    \resumeItem{Implemented session discovery and terminal launch actions that reopen supported chats from the panel.}
+\resumeItemListEnd
+
+% Local evidence: Vidit31/Code/geolockapps/README.md and Git history.
+\resumeProjectHeading
+{\textbf{GeoLock} $|$ \emph{Android, Geofencing, Local DNS}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Built an Android self-control app that activates user-defined app and domain restrictions inside geographic zones.}
+    \resumeItem{Combined geofence events with an accessibility overlay for app restrictions and a local VPN for domain rules.}
+    \resumeItem{Stored the unlock key using Android Keystore and added temporary and until-exit unlock options.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\section{Light Projects (1 bullet)}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/lenet-5-implementation}{\textbf{LeNet-5 From Scratch}} $|$ \emph{PyTorch, MNIST}}
+{2024--2025}
+\resumeItemListStart
+    \resumeItem{Reimplemented LeNet-5 on MNIST with modern pooling/softmax/cross-entropy adaptations, achieving $\sim$92.3\% accuracy on a reduced training subset to learn classic CNN foundations.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/House_price_prediction}{\textbf{House Price Prediction}} $|$ \emph{NumPy, scikit-learn}}
+{2024}
+\resumeItemListStart
+    \resumeItem{Built from-scratch NumPy Linear/Ridge/Lasso regression pipelines for California housing prices and compared them against scikit-learn baselines to understand classical ML optimizers end-to-end.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/Cancer_Detection}{\textbf{Cancer Detection}} $|$ \emph{NumPy, scikit-learn}}
+{2024}
+\resumeItemListStart
+    \resumeItem{Implemented a cancer-detection notebook pipeline with custom gradient descent / linear regression, MSE/RMSE/MAE evaluation, and scikit-learn comparisons to learn supervised ML from first principles.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/Heart_disease_detection}{\textbf{Heart Disease Detection}} $|$ \emph{Python, Streamlit}}
+{2024}
+\resumeItemListStart
+    \resumeItem{Built a heart-disease classification project with preprocessing, model training/evaluation, and a Streamlit web UI for interactive predictions on the Heart Disease dataset.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/torchvisualizer}{\textbf{TorchVisualizer}} $|$ \emph{PyTorch, Matplotlib}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Built a PyTorch architecture visualizer that extracts real forward-pass shapes and renders 3D cuboid layer diagrams scaled by channels and spatial size for clearer model inspection.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/Jarvis}{\textbf{Jarvis Virtual Assistant}} $|$ \emph{Python}}
+{2019--2021}
+\resumeItemListStart
+    \resumeItem{Built a desktop virtual assistant (grades 9--10) combining voice recognition, GUI modules, and task automation for apps, files, browsing, and related desktop workflows.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/Photo_sharing_app}{\textbf{Photo Sharing App}} $|$ \emph{Flask, HTML/CSS}}
+{2023}
+\resumeItemListStart
+    \resumeItem{Built a lightweight Flask photo-sharing web app with upload, gallery display, and local static storage to learn full-stack Python web fundamentals.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vidit-01/double-descent-reproduction}{\textbf{Double Descent Reproduction}} $|$ \emph{PyTorch, MNIST}}
+{WIP}
+\resumeItemListStart
+    \resumeItem{Started a PyTorch reproduction of Belkin et al.\ (2019) double descent on MNIST to study interpolation-threshold generalization (write-up incomplete; treat as work-in-progress).}
+\resumeItemListEnd
+
+% Local evidence: Vidit31/Code/StudyBot-discord/README.md and Git history.
+\resumeProjectHeading
+{\textbf{StudyBot for Discord} $|$ \emph{Python, Discord API, Notion}}
+{2025}
+\resumeItemListStart
+    \resumeItem{Built a Discord task tracker with completion history, productivity heatmaps, daily reminders, and progress sync to Notion.}
+\resumeItemListEnd
+
+% Local evidence: Vidit31/Code/WebDev/health-navigator/README.md and Git history.
+\resumeProjectHeading
+{\textbf{Health Navigator UI Prototype} $|$ \emph{React, TypeScript}}
+{2026}
+\resumeItemListStart
+    \resumeItem{Built a responsive healthcare workflow demo with symptom intake, consultation scheduling, hospital availability, and a medical-record timeline.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section*{Notes}
+\begin{itemize}[leftmargin=0.2in]
+  \item\small{Bullet 1 = motivation / what the project is.}
+  \item\small{Later bullets = outcomes with metrics + methods (grounded in READMEs).}
+  \item\small{\texttt{representation-geometry} and \texttt{api-drift-agent} are published PyPI libraries.}
+  \item\small{Omit \texttt{Vidit-01} (profile README). Double-descent is marked WIP.}
+\end{itemize}
+
+\end{document}

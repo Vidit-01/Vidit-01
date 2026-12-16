@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.60in,top=0.57in,bottom=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue!43!black]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{leftmargin=1.17em,itemsep=1.9pt,topsep=2.8pt,parsep=0pt,partopsep=0pt}
+\newcommand{\resumesection}[1]{\vspace{7pt}{\large\bfseries #1}\par\vspace{2pt}{\color{black!55}\hrule}\vspace{3pt}}
+\newcommand{\resumeentry}[2]{\vspace{3pt}{\bfseries #1}\hfill{\small #2}\par}
+\begin{document}
+\fontsize{10.5}{12.4}\selectfont
+{\fontsize{24}{25}\selectfont\bfseries Vidit Gupta}\par
+\vspace{3pt}
+{\large\bfseries AI Agents and Research Engineering}\par
+\vspace{4pt}
+{\small Mumbai, India \quad
+\href{mailto:viditanupgupta@gmail.com}{viditanupgupta@gmail.com} \quad
+\href{https://www.vidit.tech}{Portfolio} \quad
+\href{https://github.com/Vidit-01}{GitHub} \quad
+\href{https://www.linkedin.com/in/vidit-gupta3001/}{LinkedIn}}\par
+\vspace{5pt}
+IT undergraduate building tool-using LLM runtimes and measuring when model behavior changes under controlled interventions.\par
+\resumesection{Education}
+\textbf{Dwarkadas J. Sanghvi College of Engineering} \hfill Mumbai, India\par
+B.Tech. Information Technology, expected 2028 \hfill GPA 9.1/10\par
+\resumesection{Agent Systems and Tooling}
+\resumeentry{\href{https://github.com/Vidit-01/language-model-stack}{Language Model Stack --- Qwen3 Inference and Tool Use}}{Python, PyTorch}
+\begin{itemize}
+\item Built a token-level Qwen3 decoder with KV caching and a sampler interface for greedy, beam, nucleus, min-p, and locally typical decoding.
+\item Implemented a tool loop that pauses on a tool request, appends the result, and resumes decoding with the existing cache.
+\item Trained a separate 50M-parameter decoder from scratch using custom BPE, rotary embeddings, grouped-query attention, and a SwiGLU mixture of experts.
+\end{itemize}
+\resumeentry{\href{https://github.com/Vidit-01/aria-voice-agent}{Aria --- Voice and WhatsApp Counseling}}{LiveKit, Gemini, React}
+\begin{itemize}
+\item Co-built a counseling prototype with a LiveKit/Gemini Realtime voice agent and a WhatsApp assistant that retrieves from a shared knowledge base.
+\item Connected the agent workflows to student and admin dashboards for session reporting, lead triage, and document review.
+\end{itemize}
+\resumeentry{\href{https://github.com/Vidit-01/api-drift-agent}{API Drift Agent}}{Python, FastAPI, OpenAPI}
+\begin{itemize}
+\item Published a Python CLI that compares OpenAPI 3.x contracts against FastAPI routes and Pydantic schemas, including required fields, nullability, and status codes.
+\item Designed stable issue IDs, JSON output, and exit codes for CI. Added fixtures and tests for contract mismatches.
+\item Kept mismatch detection deterministic and added optional LangChain explanations and patch previews.
+\end{itemize}
+\resumeentry{\href{https://pypi.org/project/representation-geometry/}{Representation Geometry}}{PyTorch, Hugging Face}
+\begin{itemize}
+\item Published a model-agnostic Python library that captures activations using configurable hooks and estimates covariance in bounded memory.
+\item Implemented participation ratio, effective rank, linear CKA, and SVD metrics with reusable JSON and CSV outputs.
+\end{itemize}
+\resumesection{Research and Evaluation}
+\resumeentry{\href{https://arxiv.org/abs/2609.34273}{Query Expansion and Key Specialization in Transformer Attention Geometry}}{}
+{\small ACML 2026}\par
+\begin{itemize}
+\item First author. Across 36 small-model runs spanning three depths and three initializations, tracked query/key dimensionality and attention entropy.
+\item Intervened on the key spectrum across five seeds to test its effect on attention sharpness and checked where trends stopped generalizing across pretrained models.
+\end{itemize}
+\resumeentry{Collaborative Researcher --- Advanced Vision Labs}{Aug 2026--Present}
+\begin{itemize}
+\item Reproduce representation-learning methods and study normalization and feature alignment across pretrained models.
+\end{itemize}
+\resumeentry{Research Collaboration --- University of Central Florida}{Oct 2026--Present}
+\begin{itemize}
+\item Design experiments that vary model width and context length separately to test whether initialization-time attention patterns transfer across scales.
+\end{itemize}
+\resumesection{Technical Skills and Leadership}
+Python, PyTorch, Hugging Face, FastAPI, LangChain, LiveKit, Git, Linux. Tool dispatch, decode state, model instrumentation, reproducible evaluations.\par\vspace{3pt}
+Vice Chairperson (Research), DJ InIT.ai --- mentor student ML research groups.\par
+\end{document}
