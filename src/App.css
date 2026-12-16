@@ -557,7 +557,7 @@
 
 .abstract-card {
   border: 1px solid var(--line);
-  border-left: 3px solid var(--hard);
+  border-left: 3px solid var(--line);
   background: var(--surface-soft);
   padding: 26px 30px;
   font-size: 15px;
@@ -570,9 +570,11 @@
 }
 
 .interests {
-  border-top: 1px solid var(--line);
-  margin-top: 16px;
-  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 10px;
 }
 
 .interests strong {
@@ -583,10 +585,14 @@
 }
 
 .interests .tag-row {
-  margin-top: 7px;
+  gap: 3px 5px;
+  margin: 0;
 }
 
 .interests .tag-row span {
+  background: transparent;
+  border-color: var(--line-soft);
+  padding: 0 5px;
   font-size: 10px;
   text-transform: none;
 }

@@ -461,12 +461,15 @@ function Portfolio() {
             <SectionHeader number="1" title="Abstract" />
             <div className="abstract-card">
               <p>{profile.abstract}</p>
-              <div className="interests">
-                <strong>Research interests</strong>
-                <Tags items={profile.interests} />
-              </div>
             </div>
           </section>
+
+          {profile.interests.length > 0 && (
+            <div className="interests">
+              <strong>Research interests</strong>
+              <Tags items={profile.interests} />
+            </div>
+          )}
 
           <section className="page-section" id="publications">
             <SectionHeader number="2" title="Publications" />

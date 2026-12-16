@@ -5,8 +5,8 @@
   --paper: #f7f3f2;
   --paper-muted: #f1edec;
   --paper-dim: #ddd9d8;
-  --surface: #ffffff;
-  --surface-soft: rgba(255, 255, 255, 0.7);
+  --surface: color-mix(in srgb, var(--background), white 48%);
+  --surface-soft: rgba(255, 255, 255, 0.3);
   --ink: #1c1b1b;
   --ink-strong: #000000;
   --ink-soft: #444748;
@@ -49,8 +49,8 @@
   --paper: #262626;
   --paper-muted: #242424;
   --paper-dim: #262626;
-  --surface: #252525;
-  --surface-soft: rgba(37, 37, 37, 0.72);
+  --surface: #222222;
+  --surface-soft: rgba(37, 37, 37, 0.4);
   --ink: #dadada;
   --ink-strong: #e8e8e8;
   --ink-soft: #a3a3a3;
